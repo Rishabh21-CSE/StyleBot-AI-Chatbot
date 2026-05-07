@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StyleBot — Your AI Fashion Consultant</title>
+  <meta name="description" content="StyleBot is a fashion-only AI chatbot that helps you with clothing, styling, trends, outfit pairing, grooming, and fashion advice." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <canvas id="particleCanvas" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none;"></canvas>
+
+  <!-- Sidebar -->
+  <aside id="sidebar" class="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo">
+        <div class="logo-icon-wrap levitate">👗</div>
+        <span class="logo-text">StyleBot</span>
+      </div>
+      <button id="closeSidebar" class="sidebar-close-btn" aria-label="Close sidebar">&times;</button>
+    </div>
+
+    <div class="sidebar-section">
+      <h3 class="sidebar-section-title">Categories</h3>
+      <div class="category-filters">
+        <button class="category-chip active" data-category="all">All</button>
+        <button class="category-chip" data-category="men">Men</button>
+        <button class="category-chip" data-category="women">Women</button>
+        <button class="category-chip" data-category="trends">Trends</button>
+        <button class="category-chip" data-category="grooming">Grooming</button>
+      </div>
+    </div>
+
+    <div class="sidebar-section">
+      <h3 class="sidebar-section-title">Saved Outfits</h3>
+      <div id="savedOutfits" class="saved-outfits-list">
+        <p class="empty-state-text">No saved outfits yet. Bookmark responses you love!</p>
+      </div>
+    </div>
+
+    <div class="sidebar-section">
+      <h3 class="sidebar-section-title">Chat History</h3>
+      <div id="chatHistoryList" class="chat-history-list">
+        <p class="empty-state-text">Your conversations will appear here.</p>
+      </div>
+    </div>
+
+    <div class="sidebar-footer">
+      <button id="openSettings" class="sidebar-btn-alt">
+        <span>⚙️</span> Settings
+      </button>
+      <button id="clearHistory" class="clear-history-btn">
+        <span>🗑️</span> Clear History
+      </button>
+    </div>
+  </aside>
+
+  <!-- Overlay for mobile sidebar -->
+  <div id="sidebarOverlay" class="sidebar-overlay"></div>
+
+  <!-- Main Chat Area -->
+  <main id="mainContent" class="main-content">
+    <!-- Top Bar -->
+    <header class="top-bar">
+      <div class="top-bar-left">
+        <button id="openSidebar" class="menu-btn" aria-label="Open sidebar">
+          <span class="menu-icon"></span>
+        </button>
+        <div class="top-bar-title">
+          <div class="logo-icon-sm-wrap levitate">👗</div>
+          <h1>StyleBot</h1>
+          <span class="status-badge" id="userStatus">Guest</span>
+        </div>
+      </div>
+      <div class="top-bar-right">
+        <button id="themeToggle" class="theme-toggle-btn" aria-label="Toggle theme">
+          <span class="theme-icon" id="themeIcon">🌙</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Chat Container -->
+    <div id="chatContainer" class="chat-container">
+      <!-- Welcome Screen -->
+      <div id="welcomeScreen" class="welcome-screen">
+        <div class="welcome-content">
+          <div class="welcome-icon-wrapper">
+            <div class="welcome-icon-glow"></div>
+            <div class="welcome-icon-svg levitate" style="font-size: 48px; background: transparent; box-shadow: none;">👗</div>
+          </div>
+          <h2 class="welcome-title">Welcome to <span class="gradient-text">StyleBot</span></h2>
+          <p class="welcome-subtitle">Your personal AI fashion consultant. Ask me anything about clothing, styling, trends, and more!</p>
+          <div class="welcome-features">
+            <div class="feature-card">
+              <span class="feature-icon">👔</span>
+              <span class="feature-label">Outfit Ideas</span>
+            </div>
+            <div class="feature-card">
+              <span class="feature-icon">🎨</span>
+              <span class="feature-label">Color Matching</span>
+            </div>
+            <div class="feature-card">
+              <span class="feature-icon">📅</span>
+              <span class="feature-label">Occasion Styling</span>
+            </div>
+            <div class="feature-card">
+              <span class="feature-icon">🔥</span>
+              <span class="feature-label">Trend Reports</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Messages will be inserted here -->
+      <div id="messagesArea" class="messages-area"></div>
+
+      <!-- Typing Indicator -->
+      <div id="typingIndicator" class="typing-indicator hidden">
+        <div class="typing-avatar">👗</div>
+        <div class="typing-bubble">
+          <div class="typing-dots">
+            <span></span><span></span><span></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Suggestion Chips -->
+    <div id="suggestionsBar" class="suggestions-bar">
+      <div class="suggestions-scroll">
+        <button class="suggestion-chip" data-query="What goes with blue jeans?">👖 What goes with blue jeans?</button>
+        <button class="suggestion-chip" data-query="Outfit for a wedding?">💍 Outfit for a wedding?</button>
+        <button class="suggestion-chip" data-query="Trending styles 2025">🔥 Trending styles 2025</button>
+        <button class="suggestion-chip" data-query="Best colors for dark skin?">🎨 Best colors for dark skin?</button>
+        <button class="suggestion-chip" data-query="Casual Friday outfit ideas">👔 Casual Friday ideas</button>
+        <button class="suggestion-chip" data-query="How to style a white sneaker?">👟 White sneaker styling</button>
+      </div>
+    </div>
+
+    <!-- Input Area -->
+    <div class="input-area">
+      <!-- Image Preview Container -->
+      <div id="imagePreviewContainer" class="image-preview-container hidden">
+        <img id="imagePreview" src="" alt="Selected image preview" />
+        <button id="removeImageBtn" class="remove-image-btn" aria-label="Remove image">&times;</button>
+      </div>
+
+      <form id="chatForm" class="chat-form" autocomplete="off">
+        <div class="input-wrapper">
+          <input type="file" id="fileInput" accept="image/*" class="hidden-file-input" />
+          <button type="button" id="uploadBtn" class="upload-btn" aria-label="Upload image">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="12" y1="5" x2="12" y2="19"></line>
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+            </svg>
+          </button>
+          <textarea
+            id="userInput"
+            class="chat-input"
+            placeholder="Ask me about fashion..."
+            rows="1"
+            maxlength="500"
+            aria-label="Type your fashion question"
+          ></textarea>
+          <button type="submit" id="sendBtn" class="send-btn" aria-label="Send message" disabled>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="22" y1="2" x2="11" y2="13"></line>
+              <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+            </svg>
+          </button>
+        </div>
+        <span class="input-hint">StyleBot only answers fashion-related questions</span>
+      </form>
+    </div>
+  </main>
+
+  <!-- Login Required Modal -->
+  <div id="loginModal" class="modal-overlay">
+    <div class="modal-content">
+      <div class="modal-icon">✨</div>
+      <h2>Love the advice?</h2>
+      <p>Sign up or login to continue chatting with StyleBot and save your favorite outfits!</p>
+      <div class="modal-actions">
+        <a href="login.html" class="modal-btn primary">Login / Sign Up</a>
+        <button id="closeModal" class="modal-btn secondary">Maybe Later</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Settings Modal -->
+  <div id="settingsModal" class="modal">
+    <div class="modal-content settings-content">
+      <div class="modal-header">
+        <h2>Settings</h2>
+        <button id="closeSettings" class="modal-close">&times;</button>
+      </div>
+      <div class="settings-tabs">
+        <button class="settings-tab active" data-tab="general">General</button>
+        <button class="settings-tab" data-tab="account">Account</button>
+        <button class="settings-tab" data-tab="data">Data</button>
+      </div>
+      <div class="settings-body">
+        <div id="settings-general" class="settings-pane active">
+          <div class="settings-item">
+            <div class="settings-info">
+              <label>Dark Mode</label>
+              <p>Toggle between light and dark themes</p>
+            </div>
+            <button id="modalThemeToggle" class="settings-action-btn">Switch Theme</button>
+          </div>
+          <div class="settings-item">
+            <div class="settings-info">
+              <label>Animation Effects</label>
+              <p>Enable or disable background particles</p>
+            </div>
+            <input type="checkbox" id="toggleParticles" checked />
+          </div>
+        </div>
+        <div id="settings-account" class="settings-pane">
+          <div class="settings-item">
+            <div class="settings-info">
+              <label>Logged in as</label>
+              <p id="settingsUsername">Guest</p>
+            </div>
+            <button id="modalLogout" class="settings-action-btn danger">Logout</button>
+          </div>
+        </div>
+        <div id="settings-data" class="settings-pane">
+          <div class="settings-item">
+            <div class="settings-info">
+              <label>Chat History</label>
+              <p>Delete all your previous conversations</p>
+            </div>
+            <button id="modalClearHistory" class="settings-action-btn danger">Clear All</button>
+          </div>
+          <div class="settings-item">
+            <div class="settings-info">
+              <label>Saved Outfits</label>
+              <p>Remove all your bookmarked outfits</p>
+            </div>
+            <button id="modalClearSaved" class="settings-action-btn danger">Clear Bookmarks</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="particles.js"></script>
+  <script src="fashionData.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

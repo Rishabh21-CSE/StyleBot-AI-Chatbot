@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StyleBot — AI Fashion Consultant</title>
+  <meta name="description" content="StyleBot is your personal AI fashion consultant. Get instant outfit ideas, styling tips, trend reports, and grooming advice." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="landing.css" />
+</head>
+<body>
+  <canvas id="particleCanvas" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none;"></canvas>
+
+  <!-- ═══ NAVBAR ═══ -->
+  <nav id="navbar" class="navbar">
+    <div class="container nav-inner">
+      <a href="#" class="nav-logo">
+        <div class="nav-logo-icon levitate" style="font-size: 24px;">👗</div>
+        <span class="nav-logo-text">StyleBot</span>
+      </a>
+      <div class="nav-links">
+        <a href="#features" class="nav-link">Features</a>
+        <a href="#how-it-works" class="nav-link">How It Works</a>
+        <a href="#topics" class="nav-link">Topics</a>
+        <a href="login.html" class="nav-cta" id="navCta">Get Started</a>
+      </div>
+      <button id="mobileMenuBtn" class="mobile-menu-btn" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <!-- Mobile menu -->
+    <div id="mobileMenu" class="mobile-menu">
+      <a href="#features" class="mobile-link">Features</a>
+      <a href="#how-it-works" class="mobile-link">How It Works</a>
+      <a href="#topics" class="mobile-link">Topics</a>
+      <a href="login.html" class="mobile-cta">Get Started</a>
+    </div>
+  </nav>
+
+  <!-- ═══ HERO ═══ -->
+  <section class="hero">
+    <div class="hero-glow hero-glow-1"></div>
+    <div class="hero-glow hero-glow-2"></div>
+    <div class="hero-grid-bg"></div>
+    <div class="container hero-inner">
+      <div class="hero-badge" data-anim="fade-up">
+        <span class="badge-dot"></span>
+        AI-Powered Fashion Assistant
+      </div>
+      <h1 class="hero-title" data-anim="fade-up" data-delay="1">
+        Your Personal<br />
+        <span class="gradient-text">Fashion Consultant</span>
+      </h1>
+      <p class="hero-subtitle" data-anim="fade-up" data-delay="2">
+        Get instant outfit ideas, color matching advice, trend reports, and grooming tips — all powered by an AI that speaks only fashion.
+      </p>
+      <div class="hero-actions" data-anim="fade-up" data-delay="3">
+        <a href="login.html" class="btn btn-primary btn-glow" id="heroCta">
+          <span>Get Started</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+        <a href="#features" class="btn btn-outline">Learn More</a>
+      </div>
+      <div class="hero-stats" data-anim="fade-up" data-delay="4">
+        <div class="stat">
+          <span class="stat-number">15+</span>
+          <span class="stat-label">Fashion Topics</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <span class="stat-number">100%</span>
+          <span class="stat-label">Fashion Only</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <span class="stat-number">24/7</span>
+          <span class="stat-label">Available</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ FEATURES ═══ -->
+  <section id="features" class="section features-section">
+    <div class="container">
+      <div class="section-header" data-anim="fade-up">
+        <span class="section-tag">Features</span>
+        <h2 class="section-title">Everything You Need for <span class="gradient-text">Perfect Style</span></h2>
+        <p class="section-subtitle">StyleBot covers every aspect of fashion — from daily outfits to special occasions.</p>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card" data-anim="fade-up" data-delay="0">
+          <div class="feature-icon-wrap"><span class="feature-icon">👔</span></div>
+          <h3>Outfit Combinations</h3>
+          <p>Get perfect pairings for any item in your wardrobe. From shirts to shoes, we match it all.</p>
+        </div>
+        <div class="feature-card" data-anim="fade-up" data-delay="1">
+          <div class="feature-icon-wrap"><span class="feature-icon">🎨</span></div>
+          <h3>Color Matching</h3>
+          <p>Never clash colors again. Get expert advice on which colors complement your skin tone and outfit.</p>
+        </div>
+        <div class="feature-card" data-anim="fade-up" data-delay="2">
+          <div class="feature-icon-wrap"><span class="feature-icon">🔥</span></div>
+          <h3>Trend Reports</h3>
+          <p>Stay ahead of the curve with the latest fashion trends for 2025 and beyond.</p>
+        </div>
+        <div class="feature-card" data-anim="fade-up" data-delay="3">
+          <div class="feature-icon-wrap"><span class="feature-icon">📅</span></div>
+          <h3>Occasion Styling</h3>
+          <p>Wedding, interview, date night, or casual Friday — get the perfect outfit for every event.</p>
+        </div>
+        <div class="feature-card" data-anim="fade-up" data-delay="4">
+          <div class="feature-icon-wrap"><span class="feature-icon">📏</span></div>
+          <h3>Body Type Advice</h3>
+          <p>Personalized styling tips based on your body shape to highlight your best features.</p>
+        </div>
+        <div class="feature-card" data-anim="fade-up" data-delay="5">
+          <div class="feature-icon-wrap"><span class="feature-icon">💇</span></div>
+          <h3>Grooming Tips</h3>
+          <p>Complete your look with haircut, skincare, beard, and fragrance recommendations.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ HOW IT WORKS ═══ -->
+  <section id="how-it-works" class="section how-section">
+    <div class="container">
+      <div class="section-header" data-anim="fade-up">
+        <span class="section-tag">How It Works</span>
+        <h2 class="section-title">Style Advice in <span class="gradient-text">3 Simple Steps</span></h2>
+      </div>
+      <div class="steps-grid">
+        <div class="step-card" data-anim="fade-up" data-delay="0">
+          <div class="step-number">01</div>
+          <h3>Ask a Fashion Question</h3>
+          <p>Type any fashion query — outfit ideas, color matching, trend info, or grooming advice.</p>
+        </div>
+        <div class="step-connector" data-anim="fade-up" data-delay="1">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </div>
+        <div class="step-card" data-anim="fade-up" data-delay="2">
+          <div class="step-number">02</div>
+          <h3>AI Analyzes Your Query</h3>
+          <p>StyleBot classifies your question and matches it with our fashion knowledge base instantly.</p>
+        </div>
+        <div class="step-connector" data-anim="fade-up" data-delay="3">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </div>
+        <div class="step-card" data-anim="fade-up" data-delay="4">
+          <div class="step-number">03</div>
+          <h3>Get Expert Advice</h3>
+          <p>Receive practical, structured fashion advice with suggestions, examples, and pro tips.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ TOPICS ═══ -->
+  <section id="topics" class="section topics-section">
+    <div class="container">
+      <div class="section-header" data-anim="fade-up">
+        <span class="section-tag">Coverage</span>
+        <h2 class="section-title">Topics <span class="gradient-text">StyleBot</span> Covers</h2>
+        <p class="section-subtitle">From fabrics to footwear — if it's fashion, we've got you covered.</p>
+      </div>
+      <div class="topics-grid" data-anim="fade-up" data-delay="1">
+        <div class="topic-pill">👕 Outfit Pairings</div>
+        <div class="topic-pill">🎨 Color Matching</div>
+        <div class="topic-pill">🔥 Trending Styles</div>
+        <div class="topic-pill">💍 Wedding Outfits</div>
+        <div class="topic-pill">🎉 Party Looks</div>
+        <div class="topic-pill">👔 Formal Wear</div>
+        <div class="topic-pill">👖 Casual Style</div>
+        <div class="topic-pill">💼 Interview Attire</div>
+        <div class="topic-pill">❤️ Date Night</div>
+        <div class="topic-pill">📏 Body Type Styling</div>
+        <div class="topic-pill">👟 Footwear Guide</div>
+        <div class="topic-pill">⌚ Accessories</div>
+        <div class="topic-pill">💇 Grooming</div>
+        <div class="topic-pill">🧴 Skincare</div>
+        <div class="topic-pill">🌸 Fragrance</div>
+        <div class="topic-pill">🧵 Fabric Types</div>
+        <div class="topic-pill">☀️ Summer Fashion</div>
+        <div class="topic-pill">❄️ Winter Layering</div>
+        <div class="topic-pill">👑 Luxury Brands</div>
+        <div class="topic-pill">💰 Budget Fashion</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ STRICT DOMAIN SECTION ═══ -->
+  <section class="section domain-section">
+    <div class="container">
+      <div class="domain-card" data-anim="fade-up">
+        <div class="domain-left">
+          <span class="section-tag">Focused AI</span>
+          <h2 class="domain-title">Fashion Only.<br /><span class="gradient-text">No Exceptions.</span></h2>
+          <p class="domain-desc">StyleBot is not a general chatbot. It is a specialized fashion consultant that strictly rejects any non-fashion queries — programming, math, politics, or anything else.</p>
+        </div>
+        <div class="domain-right">
+          <div class="domain-example reject">
+            <div class="example-label">❌ Rejected</div>
+            <div class="example-query">"How to code in Python?"</div>
+            <div class="example-response">"I'm designed to answer only fashion-related questions. Please ask something about clothing, styling, or trends."</div>
+          </div>
+          <div class="domain-example accept">
+            <div class="example-label">✅ Accepted</div>
+            <div class="example-query">"What goes with a black shirt?"</div>
+            <div class="example-response">"Black shirts pair well with grey trousers, beige chinos, or blue denim. Add white sneakers!"</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ CTA ═══ -->
+  <section class="section cta-section">
+    <div class="cta-glow"></div>
+    <div class="container cta-inner" data-anim="fade-up">
+      <h2 class="cta-title">Ready to Upgrade Your <span class="gradient-text">Style?</span></h2>
+      <p class="cta-subtitle">Start chatting with StyleBot and get instant, expert fashion advice — completely free.</p>
+      <a href="login.html" class="btn btn-primary btn-lg btn-glow" id="finalCta">
+        <span>Get Started Now</span>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </a>
+    </div>
+  </section>
+
+  <!-- ═══ FOOTER ═══ -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-logo">
+        <div class="nav-logo-icon levitate" style="font-size: 20px; background: transparent; width: auto; height: auto;">👗</div>
+        <span class="nav-logo-text">StyleBot</span>
+      </div>
+      <p class="footer-text">Your AI Fashion Consultant — Built with ❤️</p>
+      
+      <div class="footer-socials">
+        <a href="https://www.linkedin.com/in/AnishqaDwivedi" target="_blank" class="social-link" title="LinkedIn">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+          <span>LinkedIn</span>
+        </a>
+        <a href="https://github.com/anishqa20" target="_blank" class="social-link" title="GitHub">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+          <span>GitHub</span>
+        </a>
+        <a href="mailto:anishqadwivedi@gmail.com" class="social-link" title="Email">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          <span>Email</span>
+        </a>
+      </div>
+
+      <p class="footer-copy">© 2025 StyleBot. Fashion advice only.</p>
+    </div>
+  </footer>
+
+  <script src="particles.js"></script>
+  <script src="landing.js"></script>
+</body>
+</html>
